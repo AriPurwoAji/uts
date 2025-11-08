@@ -98,3 +98,6 @@ flutter:
     - assets/images/welcome.png
     - assets/images/welcome-back.png
     - assets/images/key.png
+    - assets/images/try.png
+    - assets/images/sign-in.png
+    - assets/images/log-in.png

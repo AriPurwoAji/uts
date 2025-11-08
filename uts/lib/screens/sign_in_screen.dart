@@ -15,105 +15,89 @@ class _SignInScreenState extends State<SignInScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color.fromARGB(
-        255,
-        0,
-        164,
-        176,
-      ), // warna hijau seperti desain
+      backgroundColor: const Color.fromARGB(255, 0, 164, 176),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 40),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Logo di tengah
               Center(
-                child: Column(
-                  children: [
-                    Image.asset(
-                      'assets/logo.png', // ganti dengan logo kamu
-                      width: 100,
-                      height: 100,
+                child: Container(
+                  width: 250,
+                  height: 250,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: Colors.cyan.shade50,
+                    image: const DecorationImage(
+                      image: AssetImage("assets/images/log-in.png"),
+                      fit: BoxFit.cover,
                     ),
-                    const SizedBox(height: 16),
-                    const Text(
-                      'iKG',
-                      style: TextStyle(
-                        fontSize: 28,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.white,
-                      ),
-                    ),
-                  ],
+                  ),
                 ),
               ),
               const SizedBox(height: 50),
 
-              // Input nomor telepon
+              // phone number
               const Text(
-                'Phone Number',
+                'Enter Phone Number',
                 style: TextStyle(color: Colors.white70),
               ),
               const SizedBox(height: 8),
               TextField(
                 controller: phoneController,
                 keyboardType: TextInputType.phone,
+                style: const TextStyle(color: Colors.white),
                 decoration: InputDecoration(
-                  filled: true,
-                  fillColor: Colors.white,
                   hintText: 'Enter Phone Number',
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
+                  hintStyle: const TextStyle(color: Colors.white54),
+                  prefixIcon: const Icon(Icons.phone, color: Colors.white),
+                  enabledBorder: const UnderlineInputBorder(
+                    borderSide: BorderSide(color: Colors.white70),
                   ),
-                  prefixIcon: const Icon(Icons.phone),
+                  focusedBorder: const UnderlineInputBorder(
+                    borderSide: BorderSide(color: Colors.white, width: 2),
+                  ),
                 ),
               ),
               const SizedBox(height: 20),
 
-              // Input password
-              const Text('Password', style: TextStyle(color: Colors.white70)),
+              // password
+              const Text(
+                'Enter Password',
+                style: TextStyle(color: Colors.white70),
+              ),
               const SizedBox(height: 8),
               TextField(
                 controller: passwordController,
                 obscureText: !isPasswordVisible,
+                style: const TextStyle(color: Colors.white),
                 decoration: InputDecoration(
-                  filled: true,
-                  fillColor: Colors.white,
                   hintText: 'Enter Password',
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
+                  hintStyle: const TextStyle(color: Colors.white54),
+                  prefixIcon: const Icon(Icons.lock, color: Colors.white70),
+                  enabledBorder: const UnderlineInputBorder(
+                    borderSide: BorderSide(color: Colors.white70),
                   ),
-                  prefixIcon: const Icon(Icons.lock),
-                  suffixIcon: IconButton(
-                    icon: Icon(
-                      isPasswordVisible
-                          ? Icons.visibility
-                          : Icons.visibility_off,
-                    ),
-                    onPressed: () {
-                      setState(() {
-                        isPasswordVisible = !isPasswordVisible;
-                      });
-                    },
+                  focusedBorder: const UnderlineInputBorder(
+                    borderSide: BorderSide(color: Colors.white, width: 2),
                   ),
                 ),
               ),
               const SizedBox(height: 30),
 
-              // Tombol Continue
+              // continue
               SizedBox(
                 width: double.infinity,
                 height: 50,
                 child: ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.black,
+                    backgroundColor: const Color.fromARGB(255, 38, 38, 38),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
                     ),
                   ),
                   onPressed: () {
-                    // Aksi login nanti bisa diarahkan ke home
                     ScaffoldMessenger.of(context).showSnackBar(
                       const SnackBar(content: Text('Sign In clicked!')),
                     );
@@ -146,7 +130,6 @@ class _SignInScreenState extends State<SignInScreen> {
 
               const Spacer(),
 
-              // NIM di bagian bawah
               Center(
                 child: Text(
                   'Ari Purwo Aji - 1123150126',
