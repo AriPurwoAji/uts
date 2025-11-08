@@ -44,7 +44,7 @@ class SplashScreen3 extends StatelessWidget {
 
                   const SizedBox(height: 10),
                   const Text(
-                    "Forgot to bring your wallet?",
+                    "Lets try Ari Wallet now",
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: 15,
@@ -54,7 +54,7 @@ class SplashScreen3 extends StatelessWidget {
                   ),
                   const SizedBox(height: 2),
                   const Text(
-                    "when you are shopping?",
+                    "And get the best solution for your needs",
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: 15,
@@ -68,11 +68,11 @@ class SplashScreen3 extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
+                      _indicator(false),
+                      const SizedBox(width: 10),
+                      _indicator(false),
+                      const SizedBox(width: 10),
                       _indicator(true),
-                      const SizedBox(width: 10),
-                      _indicator(false),
-                      const SizedBox(width: 10),
-                      _indicator(false),
                     ],
                   ),
 
@@ -106,7 +106,7 @@ class SplashScreen3 extends StatelessWidget {
                         ),
                       ),
                       child: const Text(
-                        "Continue",
+                        "Sign In",
                         style: TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.bold,

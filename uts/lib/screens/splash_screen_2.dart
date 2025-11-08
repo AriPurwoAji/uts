@@ -56,7 +56,7 @@ class SplashScreen2 extends StatelessWidget {
 
                 const SizedBox(height: 2),
                 const Text(
-                  "Use Wallie instead of cash or cards!",
+                  "Use Ari Wallet instead of cash or cards!",
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 16,
@@ -67,15 +67,14 @@ class SplashScreen2 extends StatelessWidget {
 
                 const SizedBox(height: 30),
 
-                // Bullet Indicator (2nd bullet aktif)
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    _bulletIndicator(isActive: false),
+                    _indicator(false),
                     const SizedBox(width: 10),
-                    _bulletIndicator(isActive: true),
+                    _indicator(true),
                     const SizedBox(width: 10),
-                    _bulletIndicator(isActive: false),
+                    _indicator(false),
                   ],
                 ),
 
@@ -120,14 +119,14 @@ class SplashScreen2 extends StatelessWidget {
     );
   }
 
-  /// Widget bullet indikator reusable
-  Widget _bulletIndicator({required bool isActive}) {
-    return Container(
-      width: isActive ? 14 : 12,
-      height: isActive ? 14 : 12,
+  Widget _indicator(bool active) {
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 300),
+      width: active ? 14 : 10,
+      height: active ? 14 : 10,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: isActive ? Colors.cyan : const Color(0xFFedede9),
+        color: active ? Colors.cyan : const Color(0xFFedede9),
       ),
     );
   }
