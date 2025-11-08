@@ -22,9 +22,9 @@ class SplashScreen1 extends StatelessWidget {
                     height: 250,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: Colors.cyan,
+                      color: Colors.cyan.shade50,
                       image: const DecorationImage(
-                        image: AssetImage("assets/images/lockscreen.jpg"),
+                        image: AssetImage("assets/images/welcome-back.png"),
                         fit: BoxFit.cover,
                       ),
                     ),

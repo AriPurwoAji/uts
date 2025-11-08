@@ -8,101 +8,117 @@ class SplashScreen3 extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-
       body: SafeArea(
-        child: SingleChildScrollView(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 40, horizontal: 16),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                // Image bulat
-                Container(
-                  width: 250,
-                  height: 250,
-                  decoration: const BoxDecoration(
-                    shape: BoxShape.circle,
-                    image: DecorationImage(
-                      image: AssetImage("assets/images/gongju.jpg"),
-                      fit: BoxFit.cover,
+        child: Center(
+          child: SingleChildScrollView(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20.0),
+              child: Column(
+                children: [
+                  const SizedBox(height: 40),
+
+                  Container(
+                    width: 250,
+                    height: 250,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: Colors.cyan,
+                      image: const DecorationImage(
+                        image: AssetImage("assets/images/key.png"),
+                        fit: BoxFit.cover,
+                      ),
                     ),
                   ),
-                ),
 
-                const SizedBox(height: 40),
+                  const SizedBox(height: 35),
 
-                // Title
-                const Text(
-                  "You're Ready!",
-                  style: TextStyle(
-                    fontSize: 28,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.black,
+                  const Text(
+                    "Welcome",
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 28,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black,
+                    ),
                   ),
-                ),
 
-                const SizedBox(height: 12),
-
-                // Subtitle
-                const Text(
-                  "Let's start your journey with RainApp.\nEnjoy the experience!",
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 16,
-                    color: Colors.black54,
-                    height: 1.5,
+                  const SizedBox(height: 10),
+                  const Text(
+                    "Forgot to bring your wallet?",
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 15,
+                      color: Colors.cyan,
+                      height: 1.5,
+                    ),
                   ),
-                ),
+                  const SizedBox(height: 2),
+                  const Text(
+                    "when you are shopping?",
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 15,
+                      color: Colors.cyan,
+                      height: 1.5,
+                    ),
+                  ),
 
-                const SizedBox(height: 30),
+                  const SizedBox(height: 30),
 
-                // Bullet indicator (posisi ke3 aktif)
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    _indicator(isActive: false),
-                    const SizedBox(width: 10),
-                    _indicator(isActive: false),
-                    const SizedBox(width: 10),
-                    _indicator(isActive: true),
-                  ],
-                ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      _indicator(true),
+                      const SizedBox(width: 10),
+                      _indicator(false),
+                      const SizedBox(width: 10),
+                      _indicator(false),
+                    ],
+                  ),
 
-                const SizedBox(height: 60),
+                  const SizedBox(height: 50),
 
-                // Tombol Continue ke Login/Home
-                SizedBox(
-                  width: double.infinity,
-                  height: 50,
-                  child: ElevatedButton(
-                    onPressed: () {
-                      Navigator.pushAndRemoveUntil(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => const SignInScreen(),
+                  SizedBox(
+                    width: double.infinity,
+                    height: 50,
+                    child: FilledButton(
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          PageRouteBuilder(
+                            transitionDuration: const Duration(
+                              milliseconds: 500,
+                            ),
+                            pageBuilder: (_, _, _) => const SignInScreen(),
+                            transitionsBuilder: (_, animation, __, child) {
+                              return FadeTransition(
+                                opacity: animation,
+                                child: child,
+                              );
+                            },
+                          ),
+                        );
+                      },
+                      style: FilledButton.styleFrom(
+                        backgroundColor: Colors.cyan,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
                         ),
-                        (route) => false,
-                      );
-                    },
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF84A98C),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
                       ),
-                    ),
-                    child: const Text(
-                      "Continue",
-                      style: TextStyle(
-                        fontSize: 18,
-                        color: Colors.white,
-                        fontWeight: FontWeight.bold,
+                      child: const Text(
+                        "Continue",
+                        style: TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.white,
+                        ),
                       ),
                     ),
                   ),
-                ),
 
-                const SizedBox(height: 40),
-              ],
+                  const SizedBox(height: 40),
+                ],
+              ),
             ),
           ),
         ),
@@ -110,14 +126,14 @@ class SplashScreen3 extends StatelessWidget {
     );
   }
 
-  /// Widget indikator bullet reusable
-  Widget _indicator({required bool isActive}) {
-    return Container(
-      width: isActive ? 14 : 12,
-      height: isActive ? 14 : 12,
+  Widget _indicator(bool active) {
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 300),
+      width: active ? 14 : 10,
+      height: active ? 14 : 10,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: isActive ? const Color(0xFF84A98C) : const Color(0xFFe6e6e6),
+        color: active ? Colors.cyan : const Color(0xFFedede9),
       ),
     );
   }

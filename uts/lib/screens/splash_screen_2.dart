@@ -16,14 +16,14 @@ class SplashScreen2 extends StatelessWidget {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                // Image bulat splash
                 Container(
                   width: 250,
                   height: 250,
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    image: DecorationImage(
-                      image: AssetImage("assets/images/wangja.png"),
+                    color: Colors.cyan.shade50,
+                    image: const DecorationImage(
+                      image: AssetImage("assets/images/welcome.png"),
                       fit: BoxFit.cover,
                     ),
                   ),
@@ -33,7 +33,7 @@ class SplashScreen2 extends StatelessWidget {
 
                 // Title
                 const Text(
-                  "One More Step!",
+                  "Welcome",
                   style: TextStyle(
                     fontSize: 28,
                     fontWeight: FontWeight.bold,
@@ -45,11 +45,22 @@ class SplashScreen2 extends StatelessWidget {
 
                 // Subtext / deskripsi
                 const Text(
-                  "Let’s explore more features.\nRainApp make everything easier for you!",
+                  "Don't worry! we get your cover.",
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 16,
-                    color: Colors.black54,
+                    color: Colors.cyan,
+                    height: 1.5,
+                  ),
+                ),
+
+                const SizedBox(height: 2),
+                const Text(
+                  "Use Wallie instead of cash or cards!",
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 16,
+                    color: Colors.cyan,
                     height: 1.5,
                   ),
                 ),
@@ -78,11 +89,13 @@ class SplashScreen2 extends StatelessWidget {
                     onPressed: () {
                       Navigator.push(
                         context,
-                        MaterialPageRoute(builder: (context) => const SplashScreen3()),
+                        MaterialPageRoute(
+                          builder: (context) => const SplashScreen3(),
+                        ),
                       );
                     },
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF84A98C),
+                      backgroundColor: Colors.cyan,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),
                       ),
@@ -114,7 +127,7 @@ class SplashScreen2 extends StatelessWidget {
       height: isActive ? 14 : 12,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: isActive ? const Color(0xFF84A98C) : const Color(0xFFe6e6e6),
+        color: isActive ? Colors.cyan : const Color(0xFFedede9),
       ),
     );
   }
